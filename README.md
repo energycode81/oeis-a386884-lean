@@ -2,6 +2,8 @@
 
 Jeff Echt, December 2026
 
+[![Check the Lean proof](https://github.com/energycode81/oeis-a386884-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/energycode81/oeis-a386884-lean/actions/workflows/lean.yml)
+
 [A386884](https://oeis.org/A386884) counts the sets of four different "strict" boxes (all three
 side lengths different) that fill an n × n × n cube. The OEIS entry lists 49 terms and no formula.
 
@@ -52,7 +54,13 @@ The whole proof is checked by Lean 4 with Mathlib. Nothing is assumed:
 * **Checked against the OEIS data.** `formula_matches_oeis` confirms that the formula gives all
   49 terms listed in the OEIS entry.
 
-Anyone can repeat the check with the two commands under "Build" below.
+GitHub also repeats the check automatically. After every change to this repository, the
+workflow "Check the Lean proof" installs Lean, downloads Mathlib and rebuilds the whole proof
+from scratch on GitHub's servers. The badge at the top of this page is green when the latest
+run passed, and the full build log, including the axioms line above, is under the
+[Actions tab](https://github.com/energycode81/oeis-a386884-lean/actions).
+
+Anyone can also repeat the check on their own machine with the two commands under "Build" below.
 
 ## What exactly is proved
 
