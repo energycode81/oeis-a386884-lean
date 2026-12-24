@@ -3,9 +3,11 @@ import A386884.Geometry
 /-!
 # OEIS A386884: a closed formula
 
-`strictCount n` is the number of sets of four different strict shapes (unordered triples of
-three different side lengths) such that four boxes of those shapes fill the `n × n × n` cube.
-This is OEIS A386884.  The main theorem is
+`strictCount n` is the number of sets of four different strict cuboids that fill the
+`n × n × n` cube.  A strict cuboid has three different side lengths, and two cuboids count as
+the same when they have the same three side lengths, wherever they sit and however they are
+turned.  In the code a cuboid placed in the cube is a `Box`, and its three sorted side lengths
+are its `shape`, so the sets being counted are sets of shapes.  This is OEIS A386884.  The main theorem is
 
     strictCount n = (n - 4) * T(⌈(n - 4) / 2⌉),   T(k) = k (k + 1) / 2,
 
@@ -110,8 +112,8 @@ theorem strictFamily_iff {n : ℕ} {T : Finset (ℕ × ℕ × ℕ)} : StrictFami
   · rintro ⟨a, p, q, hv, rfl⟩
     exact ⟨slab n a p q, slab_good hv, (slab_shapes hv).symm⟩
 
-/-- **Main theorem (OEIS A386884).** The number of sets of four different strict shapes that
-fill the `n × n × n` cube is `(n - 4) * T(⌈(n - 4) / 2⌉)`. -/
+/-- **Main theorem (OEIS A386884).** The number of sets of four different strict cuboids
+(each given by its three side lengths) that fill the `n × n × n` cube is `(n - 4) * T(⌈(n - 4) / 2⌉)`. -/
 theorem strictCount_eq (n : ℕ) : strictCount n = (n - 4) * tri ((n - 4 + 1) / 2) := by
   unfold strictCount
   rw [show {T | StrictFamily n T} = Pat n from Set.ext fun T => strictFamily_iff]

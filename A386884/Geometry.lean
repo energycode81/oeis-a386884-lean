@@ -3,6 +3,10 @@ import A386884.Count
 /-!
 # OEIS A386884, part 2: every filling by four strict boxes is a two-slab filling
 
+A *box* is what the OEIS entry calls a cuboid, placed at a particular position in the cube.
+Its *shape* is its three side lengths, sorted; a strict cuboid is a box with three different
+side lengths.
+
 Boxes have integer corners and live inside the cube `[0, n)³`, which is made of `n³` unit cells.
 A filling is four boxes such that every cell lies in exactly one of them.
 

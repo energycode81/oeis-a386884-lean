@@ -3,7 +3,10 @@ import Mathlib
 /-!
 # OEIS A386884, part 1: counting the two-slab families
 
-A *shape* is an unordered triple of side lengths, stored as a sorted triple.
+The OEIS entry speaks of *cuboids*.  In these files a cuboid placed at a particular position
+in the cube is called a *box*, and a *shape* is the unordered triple of its side lengths, stored
+as a sorted triple.  The sequence counts sets of four different strict cuboids, where two
+cuboids are the same when they have the same shape.
 `sh n u v` is the shape of a `u × v × n` box when `u, v ≤ n`.
 
 `fam n a p q` is the family of four shapes obtained by cutting the `n × n × n` cube into slabs
@@ -43,7 +46,7 @@ def Valid (n a p q : ℕ) : Prop :=
   p ≠ a ∧ p + a ≠ n ∧ q + a ≠ n ∧ q ≠ a ∧ 2 * p ≠ n ∧ 2 * q ≠ n ∧
   (2 * a = n → p ≠ q ∧ p + q ≠ n)
 
-/-- The set of two-slab families of four distinct strict shapes. -/
+/-- The set of two-slab families of four different strict cuboids (as shapes). -/
 def Pat (n : ℕ) : Set (Finset (ℕ × ℕ × ℕ)) :=
   {T | ∃ a p q, Valid n a p q ∧ T = fam n a p q}
 
@@ -296,7 +299,8 @@ theorem two_mul_tri (k : ℕ) : 2 * tri k = k * (k + 1) := by
   unfold tri
   exact Nat.mul_div_cancel' (Nat.even_mul_succ_self k).two_dvd
 
-/-- **Counting theorem.** The number of two-slab families of four distinct strict shapes. -/
+/-- **Counting theorem.** The number of two-slab families of four different strict cuboids
+(as shapes). -/
 theorem ncard_Pat (n : ℕ) : (Pat n).ncard = (n - 4) * tri ((n - 4 + 1) / 2) := by
   rw [Pat_eq, Set.ncard_coe_finset, card_SF, card_D3]
   have h2 := card_D2 ((n - 1) / 2)

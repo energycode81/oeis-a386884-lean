@@ -4,8 +4,10 @@ Jeff Echt, December 2026
 
 [![Check the Lean proof](https://github.com/energycode81/oeis-a386884-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/energycode81/oeis-a386884-lean/actions/workflows/lean.yml)
 
-[A386884](https://oeis.org/A386884) counts the sets of four different "strict" boxes (all three
-side lengths different) that fill an n × n × n cube. The OEIS entry lists 49 terms and no formula.
+[A386884](https://oeis.org/A386884) counts the sets of four different strict cuboids that fill
+an n × n × n cube. A cuboid is a rectangular box, and it is strict when its three side lengths
+are all different. Two cuboids count as the same when they have the same three side lengths,
+wherever they sit and however they are turned. The OEIS entry lists 49 terms and no formula.
 
 ## The theorem
 
@@ -67,6 +69,9 @@ Anyone can also repeat the check on their own machine with the two commands unde
 The cube is made of n × n × n unit cells. Each cell is named by three whole numbers (x, y, z),
 each from 0 to n − 1.
 
+The Lean code needs two words where the OEIS entry has one. A *box* is a cuboid placed at a
+particular position in the cube, and its *shape* is its three side lengths.
+
 * A box is given by six whole numbers x0 < x1, y0 < y1, z0 < z1, all between 0 and n. It
   consists of the cells (x, y, z) with x0 ≤ x < x1, y0 ≤ y < y1 and z0 ≤ z < z1. Its side
   lengths are x1 − x0, y1 − y0 and z1 − z0.
@@ -76,18 +81,21 @@ each from 0 to n − 1.
   simply the difference of its two ends. Mathematicians write such a range as `[x0, x1)`: the
   square bracket means "this end is included" and the round parenthesis means "this end is
   not". The mixed brackets are deliberate, not a typo.
-* A box is strict when its three side lengths are all different.
+* A box is strict when its three side lengths are all different. A strict cuboid in the OEIS
+  entry is a strict box here.
 * A filling is four boxes such that every cell of the cube lies in exactly one of them.
 * The shape of a box is its three side lengths, sorted from smallest to largest.
 * `strictCount n` is the number of sets of four different shapes for which some filling exists
-  whose four boxes are all strict and have exactly those four shapes. This is a(n).
+  whose four boxes are all strict and have exactly those four shapes. In the words of the OEIS
+  entry, it is the number of sets of four different strict cuboids that fill the cube. This is
+  a(n).
 
 ## Files
 
 | File | Content |
 |---|---|
 | `Count.lean` | The two-slab families `fam n a p q` (one cut into two slabs, then one cut in each slab) and the count of them: `ncard_Pat`. |
-| `Geometry.lean` | `two_slab`: every filling by four strict boxes of different shapes is a two-slab filling. |
+| `Geometry.lean` | `two_slab`: every filling by four strict cuboids of different shapes is a two-slab filling. |
 | `Main.lean` | The definition `strictCount`, the main theorem `strictCount_eq`, and `formula_matches_oeis` (the formula gives the 49 listed terms). |
 
 ## Why it is true, in brief
@@ -101,6 +109,16 @@ each from 0 to n − 1.
 2. A two-slab family is given by three cuts (a, p, q). After removing the symmetries
    (flip a slab, swap the slabs, read a 2 × 2 grid the other way) each family has exactly one
    canonical triple, and the canonical triples are counted directly.
+
+## How this proof was written
+
+The formula and the Lean proof were developed with Claude Fable 5.2, an AI model made by Anthropic,
+working at the author's direction. The Lean code was written by Claude.
+
+The correctness of the result does not depend on trusting an AI. Lean checks every step of the
+proof independently, and anyone can rerun that check. What a human reader should review is
+that the definitions in `Main.lean` (box, filling, shape, `strictCount`) say what the OEIS
+entry means; the section "What exactly is proved" describes them in plain terms.
 
 ## Build
 
