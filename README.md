@@ -39,6 +39,18 @@ name of the number that T is applied to; in the formula that number is ⌈(n −
 
 In Lean the theorem is `A386884.strictCount_eq` in `Main.lean`, where T is called `tri`.
 
+## Relation to A178312
+
+The formula itself is not new. It is the formula of
+[A178312](https://oeis.org/A178312), shifted by 4 places: for every n ≥ 4,
+
+    A386884(n) = A178312(n − 4)
+
+For example, A386884(7) = A178312(3) = 9. This is how the formula was found: a computer
+comparison of the terms listed in OEIS showed that the two sequences agree. As of
+December 2026, neither OEIS entry mentions the other. What is proved here is that the
+agreement holds for every n ≥ 4, not only for the listed terms.
+
 ## Status: fully machine-checked
 
 The whole proof is checked by Lean 4 with Mathlib. Nothing is assumed:
